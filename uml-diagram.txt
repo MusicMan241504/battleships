@@ -1,0 +1,84 @@
+@startuml
+skinparam defaultFontName FreeMono
+left to right direction
+
++class Game {
+	+{static} singleGame: void
+	+{static} twoPlayerGame: void
+	+{static} main(args: String[]): void
+}
+
++class Board {
+	-grid: Square[][]
+	-ships: ArrayList<Ship>
+	-size: int
+
+	+Board(size: int)
+	+addShip(x: int, y: int, direction: char, length: int, shipType: String): boolean
+	+addRandomShip(length: int, shipType: String): void
+	+addRandomShips(): void
+	+addCustomShip(s: Scanner, length: int, shipType: String): void
+	+addCustomShips(s: Scanner): void
+	+guess(move: Move): void
+	+printBoard(): void
+	+printBoardToString(): String
+	+printShips(): void
+	+printShipsToString(): String
+	+isShipsRemaining(): boolean
+}
+
++class Move {
+	-x: int
+	-y: int
+	-isHit: boolean
+	-isShipSunk: boolean
+	-shipType: String
+	-shipLength: int
+
+	+Move(x: int, y: int)
+	+Move(input: String)
+	+isHit(): boolean
+	+setHit(): void
+	+isShipSunk(): boolean
+	+setShipSunk(): void
+	+getShipType(): String
+	+setShipType(shipType: String): void
+	+getShipLength(): int
+	+setShipLength(length: int): void
+	+getX(): int
+	+getY(): int
+}
+
++class Ship {
+	-length: int
+	-shipType: String
+	-floatingSections: int
+	-shipIndex: int
+
+	+Ship(length: int, shipType: String, shipIndex: int)
+	+hit(move: Move): void
+	+isFloating(): boolean
+	+getShipIndex(): int
+}
+
++class Square {
+	-isGuessed: boolean
+	-ship: Ship
+
+	+isGuessed(): boolean
+	+isShip(): boolean
+	+getShipIndex(): int
+	+setShip(ship: Ship): void
+	+guess(move: Move): void
+}
+
+Square --> "0..1" Ship
+Board --> "1..*" Square
+Board --> "1..*" Ship
+Board ..> Move
+Square ..> Move
+Ship ..> Move
+Game ..> Board
+
+
+@enduml
